@@ -1,81 +1,35 @@
 import Link from "next/link";
-import type { Project } from "@/data/projects.univ";
+import InstitutionLogo from "@/components/InstitutionLogo";
+import { getInstitution } from "@/data/institutions";
+import type { SiteProject } from "@/lib/projects";
 
-export default function ProjectCard({
-  project,
-  href,
-}: {
-  project: Project;
-  href: string;
-}) {
+export default function ProjectCard({ project: p }: { project: SiteProject }) {
   return (
-    <div className="relative rounded-2xl border border-udem-blue/15 bg-white p-6 hover:border-udem-blue/40">
-      {/* Whole card clickable (overlay link) */}
-      <Link
-        href={href}
-        aria-label={`Voir le détail : ${project.title}`}
-        className="absolute inset-0 rounded-2xl z-10 block"
-      >
-        <span className="sr-only">Voir le détail</span>
-      </Link>
-
-      {/* Content sits above but doesn't block clicks */}
-      <article className="relative z-0">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-lg font-semibold tracking-tight">
-              {project.title}
-            </h3>
-            <p className="mt-1 text-sm text-udem-navy/70">{project.subtitle}</p>
-          </div>
-
-          {project.year ? (
-            <span className="shrink-0 rounded-full border border-udem-blue/20 bg-udem-mist px-3 py-1 text-xs text-udem-navy/70">
-              {project.year}
-            </span>
-          ) : null}
-        </div>
-
-        {project.description ? (
-          <p className="mt-3 text-sm text-udem-navy/70">{project.description}</p>
+    <article className="relative flex flex-col rounded-xl border border-udem-navy/15 bg-white p-6 transition-colors hover:border-udem-blue">
+      <div className="flex min-h-9 items-center justify-between gap-4">
+        <p className="text-sm text-udem-navy/70">
+          {p.theme} · {p.course ?? "Projet personnel"} · {p.year}
+        </p>
+        {p.institution ? (
+          <InstitutionLogo id={p.institution} className={p.institution === "udem" ? "h-9" : "h-6"} />
         ) : null}
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.tags.map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-udem-blue/15 bg-udem-mist px-3 py-1 text-xs text-udem-navy/70"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        {project.impact ? (
-          <p className="mt-4 text-sm text-udem-navy/80">
-            <span className="text-udem-navy/60">Impact :</span> {project.impact}
-          </p>
-        ) : null}
-
-        {/* External links must remain clickable above overlay */}
-        {project.links?.length ? (
-          <div className="relative z-20 mt-5 flex flex-wrap gap-3">
-            {project.links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm font-medium text-udem-blue underline-offset-4 hover:underline"
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
-        ) : null}
-
-        <p className="mt-5 text-sm font-medium text-udem-blue">Voir le détail →</p>
-      </article>
-    </div>
+      </div>
+      <h3 className="mt-2 text-xl font-semibold tracking-tight">
+        {/* Le lien couvre toute la carte */}
+        <Link href={p.href} className="after:absolute after:inset-0 after:rounded-xl">
+          {p.title}
+        </Link>
+      </h3>
+      <p className="mt-2 text-udem-navy/80">{p.subtitle}</p>
+      {p.metric ? (
+        <p className="mt-4 text-sm">
+          <span className="mr-2 text-2xl font-semibold"
+            style={{ color: p.institution ? getInstitution(p.institution).color : undefined }}
+          >{p.metric.value}</span>
+          {p.metric.label}
+        </p>
+      ) : null}
+      <p className="mt-auto pt-4 text-sm text-udem-navy/70">{p.tags.slice(0, 5).join(", ")}</p>
+    </article>
   );
 }

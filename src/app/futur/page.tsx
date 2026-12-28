@@ -83,14 +83,14 @@ export default function FuturPage() {
 
   const steps = [
     { icon: "📍", label: "Québec (1 an)" },
-    { icon: "🧑‍💼", label: "Stage" },
+    { icon: "🧑‍💼", label: "Stage à la Banque Nationale" },
     { icon: "🏢", label: "Travail au Québec" },
     { icon: "🌍", label: "USA / France" },
   ];
 
   const goals = [
-    { term: "Court terme", text: "Décrocher un stage en Data Science / ML / NLP (dès mai 2026, 6–8 mois).", color: "#16a34a" },
-    { term: "Moyen terme", text: "Rester au Québec pour travailler après le stage et consolider mes bases en industrie.", color: "#1a56db" },
+    { term: "Court terme", text: "Apprendre et contribuer pendant mon stage à la Banque Nationale du Canada.", color: "#16a34a" },
+    { term: "Moyen terme", text: "Trouver un emploi permanent en IA / data science au Québec, dès avril 2027.", color: "#1a56db" },
     { term: "Long terme",  text: "Ouvrir la porte à une suite possible aux États-Unis ou en France, selon les opportunités.", color: "#7c3aed" },
   ];
 
@@ -143,7 +143,7 @@ export default function FuturPage() {
               transition: "opacity 0.5s ease 150ms, transform 0.5s ease 150ms",
             }}
           >
-            Ça fait un an que je suis au Québec. Mon objectif à court terme est de trouver un stage, puis de rester ici pour travailler et gagner en expérience. Ensuite, pourquoi pas continuer l'aventure aux États-Unis ou revenir en France.
+            Ça fait un an que je suis au Québec. Je suis actuellement en stage à la Banque Nationale du Canada. J&apos;aimerais rester ici pour travailler et gagner en expérience. Ensuite, pourquoi pas continuer l&apos;aventure aux États-Unis ou revenir en France.
           </p>
 
           {/* ── Animated step timeline ── */}
@@ -218,7 +218,7 @@ export default function FuturPage() {
               </div>
 
               <p className="mt-4 text-sm text-udem-navy/75">
-                Je m'oriente vers des rôles orientés data (ingénierie, science des données, visualisation) où je peux construire des pipelines propres, analyser, et raconter une histoire claire avec les données.
+                Je m&apos;oriente vers des rôles orientés data (ingénierie, science des données, visualisation) où je peux construire des pipelines propres, analyser, et raconter une histoire claire avec les données.
               </p>
             </FuturCard>
 

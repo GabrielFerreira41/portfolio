@@ -1,3 +1,5 @@
+export type Theme = "LLM et NLP" | "ML prédictif" | "Data viz" | "Web" | "Éthique de l’IA";
+
 export type Project = {
     slug: string;
     title: string;
@@ -7,12 +9,21 @@ export type Project = {
     year?: string;
     impact?: string;
     links?: { label: string; href: string }[];
+    /** Cours associé, pour les projets universitaires. */
+    course?: string;
+    theme: Theme;
+    /** Chiffre clé affiché sur les cartes. */
+    metric?: { value: string; label: string };
+    image?: string;
   };
   
   export const projectsUniv: Project[] = [
     {
       slug: "ift6758-nhl",
-      title: "IFT 6758 — NHL Analytics (pipeline + viz + xG)",
+      title: "NHL Analytics : prédire les buts",
+      course: "IFT 6758",
+      theme: "ML prédictif",
+      metric: { value: "0,847", label: "ROC-AUC en test" },
       subtitle:
         "API NHL → cache/SQLite → nettoyage SHOT/GOAL → visualisations → modèle xG (XGBoost/Optuna).",
       description:
@@ -27,7 +38,9 @@ export type Project = {
     },
     {
       slug: "ift6285-projet1",
-      title: "IFT 6285 — Projet 1 (ACL Cartography + Classification)",
+      title: "Cartographie de la recherche en NLP",
+      course: "IFT 6285",
+      theme: "LLM et NLP",
       subtitle:
         "Extraction/filtrage ACL Anthology + analyse des tendances + classification (Transformers/LLM).",
       description:
@@ -41,7 +54,10 @@ export type Project = {
     },
     {
       slug: "ift6285-projet2",
-      title: "IFT 6285 — Projet 2 (Information Extraction CNN/DailyMail)",
+      title: "Extraction d’information sur CNN/DailyMail",
+      course: "IFT 6285",
+      theme: "LLM et NLP",
+      metric: { value: "14 000", label: "articles analysés" },
       subtitle:
         "Comparer spaCy/OpenIE/Transformers/LLM pour NER, acronymes et relations à grande échelle.",
       description:
@@ -57,7 +73,10 @@ export type Project = {
     },
     {
       slug: "ift6390",
-      title: "IFT 6390 — Forecasting CVAC (time series)",
+      title: "Prévision de consommation CVAC",
+      course: "IFT 6390",
+      theme: "ML prédictif",
+      metric: { value: "4 h", label: "d’horizon de prévision" },
       subtitle:
         "Prévision multi-horizon (jusqu’à 4h / 16 pas) avec météo + historique de consommation.",
       description:
@@ -68,7 +87,9 @@ export type Project = {
     },
     {
       slug: "ift6261",
-      title: "IFT 6261 — Biais cognitifs et IA (synthèse)",
+      title: "Biais cognitifs et IA",
+      course: "IFT 6261",
+      theme: "Éthique de l’IA",
       subtitle: "Synthèse : définitions, expériences clés et impacts modernes (dont IA).",
       description:
         "Travail de synthèse structuré sur les biais cognitifs et leurs implications dans la prise de décision et les systèmes d’IA.",

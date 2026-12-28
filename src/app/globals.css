@@ -2,59 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
-/* UdeM palette */
 :root {
   --udem-blue: #0057AC;
   --udem-navy: #0B113A;
-  --udem-mist: rgba(0, 87, 172, 0.10);
 }
 
-html,
-body {
-  min-height: 100%;
+html {
+  scroll-behavior: smooth;
+  /* Hauteur du header collant, pour que les ancres ne passent pas dessous */
+  scroll-padding-top: 80px;
 }
 
 body {
-  /* Wallpaper (place the image in /public as udem-wallpaper.jpg) */
-  background-image: url("/backgroundudem.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-
+  background: #fff;
   color: var(--udem-navy);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* White overlay for readability */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(2px);
-  z-index: -1;
+:focus-visible {
+  outline: 3px solid #E4572E;
+  outline-offset: 2px;
 }
 
 ::selection {
   background: rgba(0, 87, 172, 0.20);
 }
 
-/* Marquee (Projets récents) */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  will-change: transform;
-  animation: marquee 24s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

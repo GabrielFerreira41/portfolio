@@ -138,7 +138,7 @@ export type ProjectDetail = {
           title: "Approche",
           bullets: [
             "Prétraitement + features (lags/rolling/variables exogènes).",
-            "Comparaison baselines vs modèles plus avancés (selon ton notebook).",
+            "Comparaison de baselines et de modèles plus avancés.",
             "Split temporel pour éviter le leakage.",
           ],
         },

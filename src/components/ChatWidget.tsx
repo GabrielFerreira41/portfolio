@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { ASK_EVENT } from "@/lib/ask";
+import { MAX_HISTORY, MAX_QUESTION_CHARS } from "@/lib/chat-limits";
 
 type Message = {
   role: "user" | "assistant";
@@ -10,7 +12,8 @@ type Message = {
 
 // Parse assistant message to render markdown links as Next.js <Link>
 function renderMessage(text: string) {
-  const parts = text.split(/(\[.*?\]\(.*?\))/g);
+  // Le modèle met parfois du gras malgré la consigne
+  const parts = text.replace(/\*\*(.+?)\*\*/g, "$1").split(/(\[.*?\]\(.*?\))/g);
   return parts.map((part, i) => {
     const match = part.match(/\[(.*?)\]\((.*?)\)/);
     if (match) {
@@ -38,7 +41,7 @@ function renderMessage(text: string) {
 const SUGGESTIONS = [
   "Quels sont tes projets ML ?",
   "C'est quoi AirI ?",
-  "Tu cherches un stage ?",
+  "Tu cherches un emploi ?",
   "Tell me about the NHL project",
 ];
 
@@ -53,18 +56,20 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [unread, setUnread] = useState(0);
+  // État courant du panneau, lisible quand la réponse arrive
+  const openRef = useRef(open);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Scroll to bottom on new message
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    // "nearest" : ne fait défiler que le panneau, pas la page
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages, loading]);
 
   // Focus input when opened
   useEffect(() => {
     if (open) {
-      setUnread(0);
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [open]);
@@ -81,12 +86,12 @@ export default function ChatWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: newMessages }),
+        body: JSON.stringify({ messages: newMessages.slice(-MAX_HISTORY) }),
       });
       const data = await res.json();
-      const reply = data.reply ?? "Désolé, une erreur s'est produite.";
+      const reply = data.reply ?? data.error ?? "Désolé, une erreur s'est produite.";
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
-      if (!open) setUnread((n) => n + 1);
+      if (!openRef.current) setUnread((n) => n + 1);
     } catch {
       setMessages((prev) => [
         ...prev,
@@ -97,10 +102,27 @@ export default function ChatWidget() {
     }
   };
 
+  // Questions posées depuis la page (voir lib/ask.ts)
+  const sendRef = useRef(send);
+  useEffect(() => {
+    sendRef.current = send;
+    openRef.current = open;
+  });
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      setOpen(true);
+      setUnread(0);
+      sendRef.current((e as CustomEvent<string>).detail);
+    };
+    window.addEventListener(ASK_EVENT, onAsk);
+    return () => window.removeEventListener(ASK_EVENT, onAsk);
+  }, []);
+
   return (
     <>
       {/* ── Chat panel ── */}
       <div
+        inert={!open}
         className="fixed bottom-20 right-4 z-50 flex flex-col transition-all duration-300 ease-out"
         style={{
           width: open ? "min(360px, calc(100vw - 2rem))" : 0,
@@ -124,7 +146,7 @@ export default function ChatWidget() {
               <p className="text-sm font-semibold">Gabriel Ferreira</p>
               <p className="text-[10px] opacity-75">Assistant IA · répond instantanément</p>
             </div>
-            <button onClick={() => setOpen(false)}
+            <button onClick={() => setOpen(false)} aria-label="Fermer le chat"
               className="rounded-lg p-1 hover:bg-white/20 transition-colors text-white/80 hover:text-white">
               ✕
             </button>
@@ -191,10 +213,13 @@ export default function ChatWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
                 placeholder="Pose ta question..."
+                aria-label="Ta question"
+                maxLength={MAX_QUESTION_CHARS}
                 className="flex-1 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 outline-none"
               />
               <button
                 onClick={() => send(input)}
+                aria-label="Envoyer"
                 disabled={!input.trim() || loading}
                 className="h-7 w-7 rounded-lg bg-udem-blue text-white flex items-center justify-center disabled:opacity-40 hover:bg-blue-700 transition-colors shrink-0"
               >
@@ -204,7 +229,7 @@ export default function ChatWidget() {
               </button>
             </div>
             <p className="mt-1.5 text-[10px] text-slate-400 text-center">
-              Propulsé par Claude · Assistant IA de Gabriel
+              Propulsé par GPT-OSS via Groq. Peut faire des erreurs.
             </p>
           </div>
         </div>
@@ -212,7 +237,10 @@ export default function ChatWidget() {
 
       {/* ── Toggle button (bottom-left, always visible) ── */}
       <button
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          setOpen((o) => !o);
+          setUnread(0);
+        }}
         className="fixed bottom-4 right-4 z-50 flex items-center gap-2.5 rounded-2xl border border-udem-blue/20 bg-white px-4 py-2.5 shadow-[0_8px_24px_rgba(11,17,58,0.14)] hover:shadow-[0_10px_28px_rgba(11,17,58,0.20)] transition-all duration-200 hover:-translate-y-0.5"
         style={{ animation: "fade-in 0.5s ease 1s both" }}
       >

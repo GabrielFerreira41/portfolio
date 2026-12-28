@@ -26,7 +26,7 @@ export default function NotFound() {
             </Link>
 
             <Link
-              href="/projets-universitaires"
+              href="/projets"
               className="w-full sm:w-auto rounded-xl border border-udem-blue/20 bg-white/85 px-4 py-2 text-sm font-medium text-udem-blue backdrop-blur hover:bg-udem-mist hover:border-udem-blue/35"
             >
               Voir mes projets

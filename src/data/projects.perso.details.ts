@@ -159,7 +159,7 @@ export const projectsPersoDetails: Record<string, PersoProjectDetail> = {
     ],
 
     deployStack: [
-      { name: "Vercel", logoSrc: "/vercel.svg" },
+      { name: "Vercel", logoSrc: "" },
       { name: "Railway", logoSrc: "/stacks/railway.svg" },
       { name: "GitHub", logoSrc: "/stacks/Github.png" },
     ],
