@@ -9,20 +9,20 @@ export default function CurrentJob({ item: e }: { item: ParcoursItem }) {
   const { color } = getInstitution(e.institution);
 
   return (
-    <article className="mt-8 overflow-hidden rounded-xl border border-udem-navy/15 bg-white">
+    <article className="panel mt-10 overflow-hidden">
       <div
         className="grid gap-8 p-6 text-white md:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-end lg:gap-14"
         style={{ backgroundColor: color }}
       >
         <div>
-          <div className="inline-block rounded-lg bg-white px-5 py-4">
+          <div className="inline-block rounded-xl bg-white px-5 py-4">
             <InstitutionLogo id={e.institution} className="h-12 md:h-14" />
           </div>
           <h3 className="mt-8 text-balance text-4xl font-semibold leading-none tracking-tight md:text-5xl">{e.title}</h3>
           <p className="mt-4 text-lg">{e.place}</p>
           <p className="text-lg">{e.period}</p>
         </div>
-        {e.text ? <p className="text-pretty text-xl leading-relaxed md:text-2xl md:leading-snug">{e.text}</p> : null}
+        {e.text ? <p className="text-pretty text-xl leading-relaxed">{e.text}</p> : null}
       </div>
 
       {e.missions?.length ? (
@@ -39,7 +39,7 @@ export default function CurrentJob({ item: e }: { item: ParcoursItem }) {
       ) : null}
 
       {e.stackGroups?.length ? (
-        <div className="mx-6 grid gap-8 border-t border-udem-navy/15 py-7 md:mx-10 md:grid-cols-2 md:py-8">
+        <div className="mx-6 grid gap-8 border-t border-udem-navy/10 py-7 md:mx-10 md:grid-cols-2 md:py-8">
           {e.stackGroups.map((g) => (
             <div key={g.title}>
               <h4 className="mb-3 font-semibold">{g.title}</h4>

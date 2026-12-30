@@ -33,7 +33,7 @@ export default function ProjectDetail({ project: p }: { project: SiteProject }) 
                   href={l.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-lg bg-white px-5 font-medium text-udem-navy hover:underline"
+                  className="btn bg-white text-udem-navy hover:underline"
                 >
                   {l.label}
                 </a>
@@ -42,7 +42,7 @@ export default function ProjectDetail({ project: p }: { project: SiteProject }) 
           ) : null}
           </div>
           {p.institution ? (
-            <div className="self-start rounded-xl bg-white p-5 md:flex-none md:self-center md:p-7">
+            <div className="self-start rounded-2xl bg-white p-5 md:flex-none md:self-center md:p-7">
               <InstitutionLogo id={p.institution} className="h-12 md:h-20" />
             </div>
           ) : null}
@@ -56,7 +56,7 @@ export default function ProjectDetail({ project: p }: { project: SiteProject }) 
             <p className="mt-3 text-lg leading-relaxed text-udem-navy/85">{d.summary}</p>
           </div>
           {p.impact ? (
-            <div className="self-start rounded-xl border-2 p-6" style={{ borderColor: color }}>
+            <div className="self-start rounded-2xl border-2 p-6" style={{ borderColor: color }}>
               <h2 className="font-semibold">Résultat clé</h2>
               {p.metric ? (
                 <p className="mt-2">
@@ -76,7 +76,7 @@ export default function ProjectDetail({ project: p }: { project: SiteProject }) 
             width={1600}
             height={855}
             sizes="(min-width: 1024px) 992px, 100vw"
-            className="mt-10 max-h-[520px] w-full rounded-xl border border-udem-navy/10 object-cover"
+            className="mt-10 max-h-[520px] w-full rounded-2xl border border-udem-navy/10 object-cover"
           />
         ) : null}
 
@@ -89,7 +89,7 @@ export default function ProjectDetail({ project: p }: { project: SiteProject }) 
         {d.sections.map((s) => (
           <section
             key={s.title}
-            className="mt-10 grid gap-3 border-t border-udem-navy/15 pt-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8"
+            className="mt-10 grid gap-3 border-t border-udem-navy/10 pt-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8"
           >
             <h2 className="text-xl font-semibold tracking-tight">{s.title}</h2>
             <ul className="max-w-2xl list-disc space-y-3 pl-5 leading-relaxed text-udem-navy/85 marker:text-udem-blue">
@@ -100,7 +100,7 @@ export default function ProjectDetail({ project: p }: { project: SiteProject }) 
           </section>
         ))}
 
-        <section className="mt-10 border-t border-udem-navy/15 pt-6">
+        <section className="mt-10 border-t border-udem-navy/10 pt-6">
           <h2 className="text-xl font-semibold tracking-tight">Technologies</h2>
           <div className="mt-4 space-y-6">
             {d.stacks.map((s) => (
@@ -110,7 +110,7 @@ export default function ProjectDetail({ project: p }: { project: SiteProject }) 
         </section>
 
         {d.partners?.length ? (
-          <section className="mt-10 border-t border-udem-navy/15 pt-6">
+          <section className="mt-10 border-t border-udem-navy/10 pt-6">
             <h2 className="text-xl font-semibold tracking-tight">Organisé par</h2>
             <div className="mt-4 flex flex-wrap items-center gap-8">
               {d.partners.map((x) => (
@@ -122,7 +122,7 @@ export default function ProjectDetail({ project: p }: { project: SiteProject }) 
 
         <Link
           href={next.href}
-          className="mt-14 block rounded-xl border border-udem-navy/15 p-6 hover:border-udem-blue"
+          className="panel mt-14 block p-6 hover:border-udem-blue"
         >
           <span className="text-sm text-udem-navy/70">Projet suivant</span>
           <span className="mt-1 block text-xl font-semibold text-udem-blue">{next.title}</span>

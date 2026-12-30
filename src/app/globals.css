@@ -28,10 +28,58 @@ body {
   background: rgba(0, 87, 172, 0.20);
 }
 
+/* Éléments communs à toutes les pages */
+@layer components {
+  .shell { @apply mx-auto max-w-6xl px-4; }
+  .section { @apply mx-auto max-w-6xl px-4 py-16 md:py-24; }
+  .title { @apply text-balance text-3xl font-semibold leading-tight tracking-tight md:text-[40px]; }
+  .lead { @apply max-w-2xl text-pretty text-lg leading-relaxed text-udem-navy/80; }
+  .link { @apply font-medium text-udem-blue underline decoration-udem-blue/40 underline-offset-4 hover:decoration-udem-blue; }
+  .panel { @apply rounded-2xl border border-udem-navy/10 bg-white; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-xl px-5 font-medium transition-colors disabled:opacity-60; }
+  .btn-blue { @apply bg-udem-blue text-white hover:bg-udem-navy; }
+  .btn-white { @apply bg-white text-udem-blue hover:bg-udem-navy hover:text-white; }
+  .btn-line { @apply border border-udem-navy/25 bg-white hover:border-udem-blue hover:text-udem-blue; }
+}
+
+/* Haut de page : lumière derrière l’assistant, bleu nuit vers le bas */
+.hero-bg {
+  background: linear-gradient(175deg, #0061BF 0%, #004A96 55%, #062457 100%);
+}
+@media (min-width: 1024px) {
+  .hero-bg {
+    background:
+      radial-gradient(60% 75% at 82% 30%, rgba(58, 150, 236, 0.55), transparent 70%),
+      linear-gradient(165deg, #0061BF 0%, #004A96 48%, #062457 100%);
+  }
+}
+
+/* Animations de l’assistant (transform et opacity seulement, pour rester fluides) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes refuse {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(16px) scale(0.7); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.04); }
+}
+.pop { animation: pop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.refuse { animation: refuse 0.4s ease-in-out; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const NAV = [
@@ -13,6 +14,7 @@ const NAV = [
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const close = () => setOpen(false);
 
   return (
@@ -45,7 +47,8 @@ export default function SiteHeader() {
               key={n.href}
               href={n.href}
               onClick={close}
-              className="rounded-lg px-3 py-3 text-udem-navy/80 hover:bg-udem-mist hover:text-udem-navy md:py-2 md:text-sm"
+              aria-current={pathname === n.href ? "page" : undefined}
+              className="rounded-lg px-3 py-3 text-udem-navy/80 hover:bg-udem-mist hover:text-udem-navy aria-[current=page]:font-medium aria-[current=page]:text-udem-blue md:py-2 md:text-[15px]"
             >
               {n.label}
             </Link>
@@ -54,7 +57,7 @@ export default function SiteHeader() {
             href="/cv.pdf"
             download="Gabriel_Ferreira_CV.pdf"
             onClick={close}
-            className="rounded-lg bg-udem-blue px-4 py-3 text-center font-medium text-white hover:bg-udem-navy md:ml-2 md:py-2 md:text-sm"
+            className="rounded-lg bg-udem-blue px-4 py-3 text-center font-medium text-white hover:bg-udem-navy md:ml-2 md:py-2 md:text-[15px]"
           >
             Télécharger le CV
           </a>

@@ -25,12 +25,17 @@ export type Jalon = {
 
 export const profile = {
     name: "Gabriel Ferreira",
-    headline: "Je construis des systèmes d’IA, des données jusqu’à la mise en ligne.",
+    headline: "Je rends les chatbots IA plus fiables et plus sûrs.",
     /** Seul endroit à modifier quand ta disponibilité change. */
     availability: "Recherche un emploi permanent en IA / data science, dès avril 2027",
     location: "Montréal, QC",
-    pitch:
-      "En stage à la Banque Nationale du Canada, j’évalue et je fais évoluer des chatbots IA utilisés par ses employés et ses clients. En parallèle, je poursuis une maîtrise en IA à l’Université de Montréal, après 2 ans en développement logiciel.",
+    pitch: "J’évalue leurs réponses, je corrige leurs failles et je teste les nouveaux modèles avant leur mise en service.",
+    /** Les trois infos qu’un recruteur cherche en premier. */
+    facts: [
+      { label: "Aujourd’hui", value: "Stagiaire AI Scientist", detail: "Banque Nationale du Canada" },
+      { label: "Formation", value: "Maîtrise en IA, en cours", detail: "Université de Montréal" },
+      { label: "Disponible", value: "Dès avril 2027", detail: "Emploi permanent" },
+    ],
     contact: {
       phone: "+1 438 364 7987",
       email: "gabriel.ferreira@umontreal.ca",

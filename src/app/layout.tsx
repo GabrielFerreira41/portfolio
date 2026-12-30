@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
-import ChatWidget from "@/components/ChatWidget";
+import ConversationProvider from "@/components/ConversationProvider";
+import FloatingAssistant from "@/components/FloatingAssistant";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -32,11 +33,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <ConversationProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <FloatingAssistant />
+        </ConversationProvider>
         <Analytics />
-        <ChatWidget />
       </body>
     </html>
   );

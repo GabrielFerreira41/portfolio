@@ -5,7 +5,7 @@ import type { SiteProject } from "@/lib/projects";
 
 export default function ProjectCard({ project: p }: { project: SiteProject }) {
   return (
-    <article className="relative flex flex-col rounded-xl border border-udem-navy/15 bg-white p-6 transition-colors hover:border-udem-blue">
+    <article className="panel relative flex flex-col p-6 transition-colors hover:border-udem-blue">
       <div className="flex min-h-9 items-center justify-between gap-4">
         <p className="text-sm text-udem-navy/70">
           {p.theme} · {p.course ?? "Projet personnel"} · {p.year}
@@ -16,11 +16,11 @@ export default function ProjectCard({ project: p }: { project: SiteProject }) {
       </div>
       <h3 className="mt-2 text-xl font-semibold tracking-tight">
         {/* Le lien couvre toute la carte */}
-        <Link href={p.href} className="after:absolute after:inset-0 after:rounded-xl">
+        <Link href={p.href} className="after:absolute after:inset-0 after:rounded-2xl">
           {p.title}
         </Link>
       </h3>
-      <p className="mt-2 text-udem-navy/80">{p.subtitle}</p>
+      <p className="mt-2 leading-relaxed text-udem-navy/80">{p.subtitle}</p>
       {p.metric ? (
         <p className="mt-4 text-sm">
           <span className="mr-2 text-2xl font-semibold"

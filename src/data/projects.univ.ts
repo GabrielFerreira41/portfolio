@@ -25,7 +25,7 @@ export type Project = {
       theme: "ML prédictif",
       metric: { value: "0,847", label: "ROC-AUC en test" },
       subtitle:
-        "API NHL → cache/SQLite → nettoyage SHOT/GOAL → visualisations → modèle xG (XGBoost/Optuna).",
+        "Estimer la probabilité qu’un tir devienne un but, de la collecte des données au modèle final.",
       description:
         "Projet end-to-end : ingestion play-by-play, pipeline reproductible, outil interactif, visualisations (heatmaps), puis modélisation de P(goal|shot).",
       tags: ["Python", "API", "SQLite", "Pandas", "EDA", "Data Viz", "XGBoost"],
@@ -42,7 +42,7 @@ export type Project = {
       course: "IFT 6285",
       theme: "LLM et NLP",
       subtitle:
-        "Extraction/filtrage ACL Anthology + analyse des tendances + classification (Transformers/LLM).",
+        "Repérer les tendances de la recherche dans les publications ACL, puis comparer des Transformers et des LLM en classification.",
       description:
         "Cartographie de la littérature TALN à partir de métadonnées ACL puis expérimentations de classification sur datasets publics.",
       tags: ["NLP", "Data Analysis", "Text Classification", "Transformers", "LLM"],
@@ -59,7 +59,7 @@ export type Project = {
       theme: "LLM et NLP",
       metric: { value: "14 000", label: "articles analysés" },
       subtitle:
-        "Comparer spaCy/OpenIE/Transformers/LLM pour NER, acronymes et relations à grande échelle.",
+        "Extraire entités, acronymes et relations de milliers d’articles, en comparant plusieurs approches.",
       description:
         "Extraction d’entités et triplets (sujet-relation-objet) sur ~14k articles CNN/DailyMail avec post-traitements (confidence, coréférence, filtre NER).",
       tags: ["NLP", "Information Extraction", "OpenIE", "spaCy", "CoreNLP", "LLM"],
@@ -78,7 +78,7 @@ export type Project = {
       theme: "ML prédictif",
       metric: { value: "4 h", label: "d’horizon de prévision" },
       subtitle:
-        "Prévision multi-horizon (jusqu’à 4h / 16 pas) avec météo + historique de consommation.",
+        "Prédire la consommation d’un système de chauffage et climatisation à partir de la météo et de l’historique.",
       description:
         "Projet de séries temporelles sur 1 an de données (températures, humidité, vent, ensoleillement) pour prédire la consommation CVAC à court terme.",
       tags: ["Time Series", "Forecasting", "Machine Learning"],
@@ -90,7 +90,7 @@ export type Project = {
       title: "Biais cognitifs et IA",
       course: "IFT 6261",
       theme: "Éthique de l’IA",
-      subtitle: "Synthèse : définitions, expériences clés et impacts modernes (dont IA).",
+      subtitle: "Une synthèse sur les biais cognitifs et leurs effets dans les systèmes d’IA.",
       description:
         "Travail de synthèse structuré sur les biais cognitifs et leurs implications dans la prise de décision et les systèmes d’IA.",
       tags: ["AI Ethics", "Cognitive Bias", "Scientific Writing"],

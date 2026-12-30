@@ -7,7 +7,7 @@ export const projectsPerso: Project[] = [
     theme: "ML prédictif",
     metric: { value: "2", label: "modèles servis par une API" },
     image: "/projets/airi.webp",
-    subtitle: "Tu entres un vol, l'app te dit si tu vas être retardé — et combien de temps.",
+    subtitle: "Tu choisis un vol, l’app estime le risque de retard et sa durée.",
     description:
       "J'ai construit AirI de A à Z : carte interactive des aéroports canadiens, données de vol en temps réel, météo live et deux modèles ML (LightGBM + XGBoost) pour prédire si ton vol sera retardé et estimer la durée. Frontend Next.js, backend FastAPI, déployé sur Vercel + Railway.",
     tags: ["Next.js", "FastAPI", "Python", "LightGBM", "XGBoost", "TypeScript", "Tailwind"],
@@ -34,7 +34,7 @@ export const projectsPerso: Project[] = [
     slug: "apprentissage-looker-studio",
     title: "Dashboard F1 sur Looker Studio",
     theme: "Data viz",
-    subtitle: "Dashboards interactifs (data viz & storytelling) sur un dataset F1 (Kaggle).",
+    subtitle: "Un tableau de bord interactif pour explorer les données de Formule 1.",
     description:
       "Exploration de Looker Studio à partir d’un dataset F1 récupéré sur Kaggle : connexion de sources, modélisation légère, création de charts, filtres et interactions, puis travail du design (layout, typographie, couleurs) pour produire des tableaux de bord clairs orientés décision.",
     tags: ["Looker Studio", "Data Viz", "Dashboard", "Storytelling"],
@@ -49,7 +49,7 @@ export const projectsPerso: Project[] = [
     course: "Hackathon Mila",
     metric: { value: "0,908", label: "score F1" },
     image: "/logos/hackathon-cover.jpg.webp",
-    subtitle: "Système de détection de messages à haut risque pour un chatbot de soutien aux jeunes — F1 : 0.908.",
+    subtitle: "Repérer les messages à haut risque envoyés à un chatbot de soutien pour les jeunes.",
     description:
       "Dans ce hackathon Mila autour de Kids Help Phone (KHP), mon équipe et moi avons red-teamé leur chatbot, généré 6 037 conversations synthétiques bilingues et comparé trois architectures de guardrail. Solution finale : LLM-as-a-Judge (Cohere) avec seuil calibré à 0.36.",
     tags: ["AI Safety", "LLM", "NLP", "Guardrail", "Python", "Hackathon"],

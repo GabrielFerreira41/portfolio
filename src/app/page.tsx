@@ -3,6 +3,7 @@ import Link from "next/link";
 import GuardrailBars from "@/components/GuardrailBars";
 import Hero from "@/components/Hero";
 import InstitutionLogo from "@/components/InstitutionLogo";
+import JobMatch from "@/components/JobMatch";
 import Parcours from "@/components/Parcours";
 import ProjectCard from "@/components/ProjectCard";
 import TechCluster from "@/components/techCluster";
@@ -75,9 +76,6 @@ const LOGOS: [InstitutionId, string][] = [
 
 const [guardrail, airi, ...others] = allProjects;
 
-const h2 = "text-3xl font-semibold tracking-tight md:text-4xl";
-const textLink = "font-medium text-udem-blue underline underline-offset-4 hover:text-udem-navy";
-
 export default function HomePage() {
   return (
     <main>
@@ -93,22 +91,28 @@ export default function HomePage() {
         </ul>
       </div>
 
-      <section id="ia" className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-        <h2 className={h2}>Ce que je sais faire en IA</h2>
+      <section id="offre-emploi" className="bg-udem-pale">
+        <div className="section">
+          <JobMatch />
+        </div>
+      </section>
+
+      <section id="ia" className="section">
+        <h2 className="title">Ce que je sais faire en IA</h2>
         <div className="mt-8">
           {SKILLS.map((s) => (
             <div
               key={s.title}
-              className="grid gap-x-10 gap-y-3 border-t border-udem-navy/15 py-7 md:grid-cols-[210px_minmax(0,1fr)_240px]"
+              className="grid gap-x-10 gap-y-3 border-t border-udem-navy/10 py-8 md:grid-cols-[200px_minmax(0,1fr)_250px]"
             >
               <p>
                 <span
-                  className="block text-6xl font-semibold tracking-tight"
+                  className="block text-5xl font-semibold leading-none tracking-tight"
                   style={{ color: s.institution ? getInstitution(s.institution).color : undefined }}
                 >
                   {s.value}
                 </span>
-                <span className="text-udem-navy/75">{s.unit}</span>
+                <span className="mt-2 block text-udem-navy/75">{s.unit}</span>
               </p>
               <div>
                 <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
@@ -116,10 +120,10 @@ export default function HomePage() {
               </div>
               <div className="text-udem-navy/75">
                 {s.institution ? (
-                  <InstitutionLogo id={s.institution} className={`mb-3 ${s.institution === "udem" ? "h-12" : "h-8"}`} />
+                  <p className="font-medium text-udem-navy">{getInstitution(s.institution).name}</p>
                 ) : null}
                 <p>{s.tools}</p>
-                <Link href={s.link.href} className={`${textLink} mt-1 inline-block py-1`}>
+                <Link href={s.link.href} className="link mt-1 inline-block py-1">
                   {s.link.label}
                 </Link>
               </div>
@@ -128,27 +132,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="parcours" className="bg-[#EFF1F6]">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-          <h2 className={h2}>Parcours</h2>
+      <section id="parcours" className="bg-udem-pale">
+        <div className="section">
+          <h2 className="title">Parcours</h2>
           <Parcours />
         </div>
       </section>
 
       <section id="projets">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <div className="section">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className={h2}>Projets</h2>
-            <Link href="/projets" className={textLink}>
+            <h2 className="title">Projets</h2>
+            <Link href="/projets" className="link">
               Voir les {allProjects.length} projets
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 lg:grid-cols-2">
-            <article className="relative flex flex-col rounded-xl border border-udem-navy/15 bg-white p-6 md:p-8">
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            <article className="relative flex flex-col panel p-6 md:p-8">
               <InstitutionLogo id="mila" className="mb-5 h-8 self-start" />
               <h3 className="text-2xl font-semibold tracking-tight">
-                <Link href={guardrail.href} className="after:absolute after:inset-0 after:rounded-xl hover:text-udem-blue">
+                <Link href={guardrail.href} className="after:absolute after:inset-0 after:rounded-2xl hover:text-udem-blue">
                   {guardrail.title}
                 </Link>
               </h3>
@@ -165,7 +169,7 @@ export default function HomePage() {
               </div>
             </article>
 
-            <article className="relative overflow-hidden rounded-xl border border-udem-navy/15 bg-white">
+            <article className="panel relative overflow-hidden">
               <Image
                 src="/projets/airi.webp"
                 alt="AirI affiche un retard probable de 20 minutes pour un vol Montréal–Calgary"
@@ -176,7 +180,7 @@ export default function HomePage() {
               />
               <div className="p-6 md:p-8">
                 <h3 className="text-2xl font-semibold tracking-tight">
-                  <Link href={airi.href} className="after:absolute after:inset-0 after:rounded-xl hover:text-udem-blue">
+                  <Link href={airi.href} className="after:absolute after:inset-0 after:rounded-2xl hover:text-udem-blue">
                     {airi.title}
                   </Link>
                 </h3>
@@ -193,14 +197,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#EFF1F6]">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-        <h2 className={h2}>Outils et langages</h2>
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
+      <section className="bg-udem-pale">
+        <div className="section">
+          <h2 className="title">Outils et langages</h2>
+          <div className="mt-10">
           {profile.stackGroups.map((g) => (
-            <TechCluster key={g.title} title={g.title} items={g.names.map(toTech)} />
-          ))}
-        </div>
+            <div
+              key={g.title}
+              className="grid gap-x-10 gap-y-4 border-t border-udem-navy/10 py-6 md:grid-cols-[200px_minmax(0,1fr)]"
+            >
+              <h3 className="font-semibold">{g.title}</h3>
+              <TechCluster items={g.names.map(toTech)} />
+            </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -215,16 +225,16 @@ export default function HomePage() {
             className="w-52 rounded-xl md:w-full"
           />
           <div>
-            <h2 className={h2}>En dehors du code</h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-udem-navy/80">
+            <h2 className="title">En dehors du code</h2>
+            <p className="lead mt-4">
               Neuf ans de tennis, sept ans de judo, et maintenant la boxe. Je suis aussi la Formule 1, au point d’en
               faire un dashboard.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
-              <Link href="/sport" className={`${textLink} py-1`}>
+              <Link href="/sport" className={"link py-1"}>
                 Le sport et moi
               </Link>
-              <Link href="/futur" className={`${textLink} py-1`}>
+              <Link href="/futur" className={"link py-1"}>
                 Mes objectifs
               </Link>
             </div>
